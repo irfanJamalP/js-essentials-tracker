@@ -35,11 +35,17 @@ if ($pdo instanceof PDO) {
         } else {
             $selectedCategory = 'Semua';
             $stmt = $pdo->query(
-                'SELECT id, nama_produk, ''Umum'' AS kategori, harga, deskripsi, stok FROM products ORDER BY id DESC'
+                'SELECT id, nama_produk, harga, deskripsi, stok FROM products ORDER BY id DESC'
             );
         }
 
-        $products = $stmt->fetchAll();
+        $rows = $stmt->fetchAll();
+        foreach ($rows as $row) {
+            if (!array_key_exists('kategori', $row) || (string) $row['kategori'] === '') {
+                $row['kategori'] = 'Umum';
+            }
+            $products[] = $row;
+        }
     } catch (PDOException $e) {
         $dbError = $e->getMessage();
     }

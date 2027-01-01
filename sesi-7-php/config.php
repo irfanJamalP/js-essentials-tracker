@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 declare(strict_types=1);
 
 $dbHost = getenv('DB_HOST') ?: '127.0.0.1';

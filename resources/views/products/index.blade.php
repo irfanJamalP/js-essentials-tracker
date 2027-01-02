@@ -11,11 +11,38 @@
   <div class="orb orb-b" aria-hidden="true"></div>
 
   <main class="page">
-    <header class="hero-3d">
+    <header class="topbar">
+      <a class="brand" href="{{ route('products.index') }}">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5Z" stroke="#061021" stroke-width="2.2" fill="#f8fafc" fill-opacity="0.9"/>
+            <path d="M12 12 20.5 7.2M12 12v9.5M12 12 3.5 7.2" stroke="#061021" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">NEXUS 3D</span>
+          <span class="brand-tag">Laravel Commerce</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <a class="nav-item" href="#katalog">Katalog</a>
+        <a class="nav-item" href="#tambah-produk">Tambah Produk</a>
+        <a class="nav-item" href="#keranjang">Keranjang ({{ $cartCount }})</a>
+      </nav>
+
+      <a class="btn-secondary" href="#tambah-produk">+ CTA Produk</a>
+    </header>
+
+    <section class="hero-3d">
       <div class="hero-copy">
         <span class="badge">3D Commerce • Laravel 12 + MySQL + Cart</span>
         <h1>E-Commerce Catalog &amp; CRUD</h1>
         <p>Satu proyek Laravel terpadu dengan kartu 3D interaktif, upload gambar, filter kategori, dan keranjang belanja sesi.</p>
+        <div class="cta-group">
+          <a class="btn-secondary" href="#katalog">Jelajahi Katalog</a>
+          <a class="btn-secondary" href="#tambah-produk">Upload Produk Baru</a>
+        </div>
       </div>
       <div class="hero-stage" aria-hidden="true">
         <div class="holo-card">
@@ -24,7 +51,7 @@
           <p class="holo-sub">Cart total: Rp {{ number_format($cartTotal, 0, ',', '.') }}</p>
         </div>
       </div>
-    </header>
+    </section>
 
     @if (session('status'))
       <div class="alert alert-ok">{{ session('status') }}</div>
@@ -38,7 +65,7 @@
 
     <section class="layout">
       <div class="main-col">
-        <section class="card">
+        <section id="tambah-produk" class="card">
           <h2>Create — Tambah Produk Baru</h2>
           <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data" class="form-grid">
             @csrf
@@ -72,7 +99,18 @@
           </form>
         </section>
 
-        <section class="card">
+        <section id="katalog" class="card">
+          <div class="quick-bar">
+            <input id="quickSearch" class="quick-search" type="search" placeholder="Quick search nama atau deskripsi..." aria-label="Quick search produk">
+            <div class="quick-pills">
+              @foreach ($categories as $cat)
+                <a class="pill {{ $selectedCategory === $cat ? 'active' : '' }}" href="{{ route('products.index', $cat === 'Semua' ? [] : ['kategori' => $cat]) }}">
+                  {{ $cat }}
+                </a>
+              @endforeach
+            </div>
+          </div>
+
           <div class="toolbar">
             <h2>Read &amp; Filter — Daftar Produk ({{ $products->count() }})</h2>
             <form method="GET" action="{{ route('products.index') }}" class="filter-form">
@@ -87,7 +125,7 @@
 
           <div class="grid">
             @foreach ($products as $product)
-              <article class="product-card">
+              <article class="product-card" data-search="{{ strtolower($product->nama_produk . ' ' . $product->kategori . ' ' . $product->deskripsi) }}">
                 @if ($product->gambar)
                   <img class="thumb" src="{{ asset('storage/' . $product->gambar) }}" alt="{{ $product->nama_produk }}">
                 @else
@@ -124,7 +162,7 @@
         </section>
       </div>
 
-      <aside class="card cart-col">
+      <aside id="keranjang" class="card cart-col">
         <h2>Keranjang Belanja ({{ $cartCount }})</h2>
         @forelse ($cart as $item)
           <div class="cart-item">
@@ -163,8 +201,50 @@
         @endif
       </aside>
     </section>
+
+    <footer class="footer-3d">
+      <div>
+        <div class="brand" style="margin-bottom:.5rem;">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5Z" stroke="#061021" stroke-width="2.2" fill="#f8fafc"/>
+            </svg>
+          </span>
+          <span class="brand-name">NEXUS 3D</span>
+        </div>
+        <p class="muted">Proyek e-commerce terpadu berbasis Laravel 12 &amp; MariaDB (<code>ecommerce_bootcamp</code>).</p>
+      </div>
+      <div>
+        <h3>Navigasi</h3>
+        <ul class="footer-links">
+          <li><a href="#katalog">Katalog Produk</a></li>
+          <li><a href="#tambah-produk">Tambah Produk</a></li>
+          <li><a href="#keranjang">Keranjang Belanja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Repository</h3>
+        <ul class="footer-links">
+          <li><a href="https://github.com/irfanJamalP/ecommerce" target="_blank" rel="noreferrer">irfanJamalP/ecommerce</a></li>
+          <li><a href="https://github.com/irfanJamalP/bottcamp" target="_blank" rel="noreferrer">irfanJamalP/bottcamp (Arsip)</a></li>
+        </ul>
+      </div>
+    </footer>
   </main>
 
   <script src="{{ asset('js/3d-tilt.js') }}" defer></script>
+  <script>
+    (() => {
+      const input = document.getElementById('quickSearch');
+      if (!input) return;
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        document.querySelectorAll('.product-card').forEach((card) => {
+          const hay = card.dataset.search || '';
+          card.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

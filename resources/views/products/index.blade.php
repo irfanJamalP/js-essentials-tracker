@@ -28,7 +28,9 @@
       <nav class="nav-menu" aria-label="Navigasi utama">
         <a class="nav-item" href="#katalog">Katalog</a>
         <a class="nav-item" href="#tambah-produk">Tambah Produk</a>
-        <a class="nav-item" href="#keranjang">Keranjang ({{ $cartCount }})</a>
+        <a class="nav-item" href="{{ route('products.catalog') }}">Products</a>
+        <a class="nav-item" href="{{ route('cart.index') }}">Cart ({{ $cartCount }})</a>
+        <a class="nav-item" href="{{ route('checkout.create') }}">Checkout</a>
       </nav>
 
       <a class="btn-secondary" href="#tambah-produk">+ CTA Produk</a>
@@ -198,6 +200,7 @@
             @method('DELETE')
             <button type="submit" class="btn-secondary full-btn">Kosongkan Keranjang</button>
           </form>
+          <a class="full-btn" style="display:flex;text-align:center;justify-content:center;padding:.65rem .95rem;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#061021;font-weight:800;text-decoration:none;" href="{{ route('checkout.create') }}">Lanjut ke Checkout</a>
         @endif
       </aside>
     </section>

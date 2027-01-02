@@ -2,34 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Order;
-use App\Models\Product;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    public function home(): View
+    public function home(Request $request): View
     {
-        $cart = session('cart', []);
-        $cartCount = array_sum(array_map(fn ($item) => (int) ($item['qty'] ?? 0), $cart));
-        $cartTotal = array_sum(array_map(fn ($item) => (int) ($item['harga'] ?? 0) * (int) ($item['qty'] ?? 0), $cart));
-
-        return view('pages.home', [
-            'productCount' => Product::count(),
-            'orderCount' => Order::count(),
-            'featuredProducts' => Product::latest('id')->limit(4)->get(),
-            'cartCount' => $cartCount,
-            'cartTotal' => $cartTotal,
-        ]);
+        return app(ProductController::class)->index($request);
     }
 
-    public function about(): View
+    public function products(Request $request): View
     {
-        return view('pages.about');
+        return app(ProductController::class)->index($request);
     }
 
-    public function contact(): View
+    public function cart(Request $request): View
     {
-        return view('pages.contact');
+        return app(ProductController::class)->index($request);
     }
 }

@@ -32,7 +32,7 @@ class ProductController extends Controller
             $selectedCategory = 'Semua';
         }
 
-        $products = $query->get();
+        $products = $query->paginate(8)->withQueryString();
         $cart = session('cart', []);
         $cartCount = array_sum(array_map(fn ($item) => (int) ($item['qty'] ?? 0), $cart));
         $cartTotal = array_sum(array_map(fn ($item) => (int) ($item['harga'] ?? 0) * (int) ($item['qty'] ?? 0), $cart));

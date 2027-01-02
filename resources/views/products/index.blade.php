@@ -111,7 +111,7 @@
                 </a>
               @endforeach
             </div>
-          </div>
+</div>
 
           <div class="toolbar">
             <h2>Read &amp; Filter — Daftar Produk ({{ $products->count() }})</h2>
@@ -161,7 +161,10 @@
               </article>
             @endforeach
           </div>
-        </section>
+          <div class="pagination-wrap" style="margin-top:1.25rem;">
+            {{ $products->links() }}
+          </div>
+</section>
       </div>
 
       <aside id="keranjang" class="card cart-col">

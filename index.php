@@ -58,10 +58,19 @@ if ($pdo instanceof PDO) {
 </head>
 <body>
   <main class="page">
-    <header class="header">
-      <span class="badge">Proyek Terpadu • JS + MySQL + PHP CRUD + Cart</span>
-      <h1>E-Commerce Catalog &amp; CRUD</h1>
-      <p>Satu proyek terhubung ke database <code>ecommerce_bootcamp</code> (<code>database.sql</code>).</p>
+    <header class="hero-3d">
+      <div class="hero-copy">
+        <span class="badge">3D Commerce • PHP + MySQL + Cart</span>
+        <h1>E-Commerce Catalog &amp; CRUD</h1>
+        <p>Satu proyek terhubung ke database <code>ecommerce_bootcamp</code> dengan kartu 3D interaktif, upload gambar, filter kategori, dan keranjang sesi.</p>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="holo-card">
+          <div class="holo-label">Active Catalog</div>
+          <div class="holo-metric"><?= count($products) ?> Items</div>
+          <p class="holo-sub">Cart total: Rp <?= number_format($cartTotal, 0, ',', '.') ?></p>
+        </div>
+      </div>
     </header>
 
     <?php if ($dbError !== null): ?>
@@ -140,6 +149,9 @@ if ($pdo instanceof PDO) {
               <article class="product-card">
                 <?php if ($hasGambar && !empty($p['gambar'])): ?>
                   <img class="thumb" src="<?= htmlspecialchars((string) $p['gambar'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars((string) $p['nama_produk'], ENT_QUOTES, 'UTF-8') ?>" />
+                <?php else: ?>
+                  <?php $initials = strtoupper(substr(trim((string) $p['nama_produk']), 0, 2)); ?>
+                  <div class="thumb-placeholder" aria-hidden="true"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></div>
                 <?php endif; ?>
                 <div class="row-between">
                   <span class="tag"><?= htmlspecialchars((string) ($p['kategori'] ?? 'Umum'), ENT_QUOTES, 'UTF-8') ?></span>
@@ -207,5 +219,6 @@ if ($pdo instanceof PDO) {
       </aside>
     </section>
   </main>
+  <script src="assets/3d-tilt.js" defer></script>
 </body>
 </html>
